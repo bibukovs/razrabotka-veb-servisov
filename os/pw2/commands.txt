@@ -1,0 +1,52 @@
+   10  cat linux_practice_2/docs/readme.txt
+   11  head -n 5 linux_practice_2/logs/app.log
+   12  tail -n 5 linux_practice_2/logs/app.log
+   13  # less linux_practice_2/configs/app.conf   (натисніть q для виходу)
+   14  # 5-6. Пошук
+   15  cd linux_practice_2
+   16  echo "=== .txt files ===" > search_results.txt
+   17  find . -name "*.txt" >> search_results.txt
+   18  echo -e "\n=== .log files ===" >> search_results.txt
+   19  find . -name "*.log" >> search_results.txt
+   20  echo -e "\n=== Files with 'error' ===" >> search_results.txt
+   21  grep -r "error" . >> search_results.txt 2>/dev/null
+   22  echo -e "\n=== Location of commands ===" >> search_results.txt
+   23  echo "grep: $(which grep)" >> search_results.txt
+   24  echo "tar: $(which tar)" >> search_results.txt
+   25  echo "zip: $(which zip)" >> search_results.txt
+   26  echo -e "\n=== whereis tar ===" >> search_results.txt
+   27  whereis tar >> search_results.txt
+   28  wsl --install
+   29  # Створення папок
+   30  mkdir -p linux_practice_2/{docs,logs,configs,backup,links}
+   31  # Наповнення файлів
+   32  echo "Linux practice file" > linux_practice_2/docs/readme.txt
+   33  echo "error: connection failed" > linux_practice_2/logs/app.log
+   34  echo "warning: disk almost full" >> linux_practice_2/logs/app.log
+   35  echo "PORT=8080" > linux_practice_2/configs/app.conf
+   36  echo "DEBUG=false" >> linux_practice_2/configs/app.conf
+   37  {   echo "--- CURRENT USER ---";   whoami;   echo -e "\n--- ID INFO ---";   id;   echo -e "\n--- USER GROUPS ---";   groups;   echo -e "\n--- WHO IS ON SYSTEM ---";   who; } > linux_practice_2/report.txt
+   38  {   echo "--- ALL .TXT FILES ---";   find linux_practice_2 -name "*.txt";   echo -e "\n--- ALL .LOG FILES ---";   find linux_practice_2 -name "*.log";   echo -e "\n--- SEARCHING 'error' IN LOGS ---";   grep "error" linux_practice_2/logs/app.log;   echo -e "\n--- BINARY LOCATIONS (which) ---";   which grep tar zip;   echo -e "\n--- BINARY LOCATIONS (whereis) ---";   whereis tar; } > linux_practice_2/search_results.txt
+   39  {   echo "--- ALL .TXT FILES ---";   find linux_practice_2 -name "*.txt";   echo -e "\n--- ALL .LOG FILES ---";   find linux_practice_2 -name "*.log";   echo -e "\n--- SEARCHING 'error' IN LOGS ---";   grep "error" linux_practice_2/logs/app.log;   echo -e "\n--- BINARY LOCATIONS (using which) ---"
+  which grep tar ;   echo -e "\n--- WHEREIS SUBSTITUTE ---"
+  which tar; } > linux_practice_2/search_results.txt
+   40  tar -cvf linux_practice_2/backup/configs_backup.tar -C linux_practice_2 configs
+   41  ls -l linux_practice_2/links
+   42  # Для docs робимо .tar.gz
+   43  tar -czf linux_practice_2/backup/docs_backup.tar.gz -C linux_practice_2 docs
+   44  # Для configs зробимо звичайний .tar (замість zip)
+   45  tar -cf linux_practice_2/backup/configs_backup.tar -C linux_practice_2 configs
+   46  # Перегляд вмісту tar.gz
+   47  tar -tzf linux_practice_2/backup/docs_backup.tar.gz
+   48  # Стиснення логу (створить app.log.gz)
+   49  gzip -k linux_practice_2/logs/app.log
+   50  # Перегляд стисненого тексту без розпаковки
+   51  zcat linux_practice_2/logs/app.log.gz
+   52  # Створюємо папку призначення
+   53  mkdir -p os/pw2
+   54  # Копіюємо звіти та архіви туди
+   55  cp linux_practice_2/report.txt os/pw2/
+   56  cp linux_practice_2/search_results.txt os/pw2/
+   57  cp linux_practice_2/backup/* os/pw2/
+   58  # Створюємо файл з командами (беремо останні 50 команд з історії)
+   59  history 50 > os/pw2/commands.txt

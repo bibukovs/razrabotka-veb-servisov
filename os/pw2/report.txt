@@ -1,0 +1,10 @@
+]633;E;{   echo "--- CURRENT USER ---"\x3b   whoami\x3b   echo -e "\\n--- ID INFO ---"\x3b   id\x3b   echo -e "\\n--- USER GROUPS ---"\x3b   groups\x3b   echo -e "\\n--- WHO IS ON SYSTEM ---"\x3b   who\x3b } > linux_practice_2/report.txt;5c41a571-6d4c-4bf6-bab3-b9d0617b7787]633;C--- CURRENT USER ---
+bibuk
+
+--- ID INFO ---
+uid=197609(bibuk) gid=197609 groups=197609
+
+--- USER GROUPS ---
+197609
+
+--- WHO IS ON SYSTEM ---

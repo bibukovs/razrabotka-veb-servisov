@@ -1,0 +1,17 @@
+]633;E;{   echo "--- ALL .TXT FILES ---"\x3b   find linux_practice_2 -name "*.txt"\x3b   echo -e "\\n--- ALL .LOG FILES ---"\x3b   find linux_practice_2 -name "*.log"\x3b   echo -e "\\n--- SEARCHING 'error' IN LOGS ---"\x3b   grep "error" linux_practice_2/logs/app.log\x3b   echo -e "\\n--- BINARY LOCATIONS (using which) ---"\x0awhich grep tar \x3b   echo -e "\\n--- WHEREIS SUBSTITUTE ---"\x0awhich tar\x3b } > linux_practice_2/search_results.txt;5c41a571-6d4c-4bf6-bab3-b9d0617b7787]633;C--- ALL .TXT FILES ---
+linux_practice_2/docs/readme.txt
+linux_practice_2/report.txt
+linux_practice_2/search_results.txt
+
+--- ALL .LOG FILES ---
+linux_practice_2/logs/app.log
+
+--- SEARCHING 'error' IN LOGS ---
+error: connection failed
+
+--- BINARY LOCATIONS (using which) ---
+/usr/bin/grep
+/usr/bin/tar
+
+--- WHEREIS SUBSTITUTE ---
+/usr/bin/tar
